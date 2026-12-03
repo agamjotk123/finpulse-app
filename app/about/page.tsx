@@ -30,7 +30,7 @@ export default function AboutPage() {
             what looks wrong.
           </p>
           <p>
-            Privacy matters to me too. Your files are analysed right in your browser and are never uploaded.
+            Privacy matters to me too. Your files are analysed right in your browser. Nothing is uploaded unless you choose to save a report to your own account, and only you can see it.
           </p>
         </div>
 

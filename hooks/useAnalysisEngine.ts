@@ -8,6 +8,14 @@ import { bucket, track } from '@/lib/analytics';
 import { downloadBlob } from '@/lib/ui/download';
 import type { Reviews } from '@/lib/ui/review';
 
+export const XLSX_MIME = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+
+/** A finished Excel export: the file itself plus the name it should be saved as. */
+export interface ExcelExport {
+  blob: Blob;
+  fileName: string;
+}
+
 export type EngineStatus = 'idle' | 'working' | 'ready' | 'error';
 
 export const ACCEPTED_EXTENSIONS = ['.xlsx', '.xlsm', '.xls', '.csv', '.ods'] as const;
@@ -51,7 +59,7 @@ export function useAnalysisEngine(options: UseAnalysisEngineOptions = {}) {
   const debounce = useRef<ReturnType<typeof setTimeout> | null>(null);
   /** The file scan in flight, so its outcome can be counted once (not on every re-analysis). */
   const scanMeta = useRef<{ id: string; source: ScanSource; ext: string; started: number } | null>(null);
-  const pendingExports = useRef(new Map<string, { resolve: () => void; reject: (e: Error) => void }>());
+  const pendingExports = useRef(new Map<string, { resolve: (out: ExcelExport) => void; reject: (e: Error) => void }>());
 
   const send = (w: Worker, msg: WorkerRequest, transfer?: Transferable[]) => w.postMessage(msg, transfer ?? []);
 
@@ -66,9 +74,8 @@ export function useAnalysisEngine(options: UseAnalysisEngineOptions = {}) {
       if (pending) {
         pendingExports.current.delete(msg.id);
         if (msg.type === 'export-ready') {
-          downloadBlob(new Blob([msg.buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), msg.fileName);
-          track('excel_downloaded');
-          pending.resolve();
+          // Hand the finished workbook back to whoever asked (download button or "Save to Report History").
+          pending.resolve({ blob: new Blob([msg.buffer], { type: XLSX_MIME }), fileName: msg.fileName });
         } else if (msg.type === 'error') {
           pending.reject(new Error(msg.message));
         }
@@ -174,16 +181,30 @@ export function useAnalysisEngine(options: UseAnalysisEngineOptions = {}) {
     }, REANALYZE_DEBOUNCE_MS);
   }, []);
 
-  /** Builds the Excel audit workbook in the worker and downloads it. */
-  const exportExcel = useCallback((reviews: Reviews) => {
+  /**
+   * Builds the cleaned Excel workbook in the worker and returns it (without downloading).
+   * Used by "Save to Report History", which uploads the same file the download button gives you.
+   * `reviews` defaults to {} because the dashboard calls this without any row reviews.
+   */
+  const buildExcel = useCallback((reviews: Reviews = {}) => {
     const worker = workerRef.current;
-    if (!worker || !hasData.current) return Promise.reject(new Error('Run a scan before exporting.'));
+    if (!worker || !hasData.current) return Promise.reject<ExcelExport>(new Error('Run a scan before exporting.'));
     const id = newId();
-    return new Promise<void>((resolve, reject) => {
+    return new Promise<ExcelExport>((resolve, reject) => {
       pendingExports.current.set(id, { resolve, reject });
       send(worker, { type: 'export-xlsx', id, reviews });
     });
   }, []);
+
+  /** Builds the Excel workbook and downloads it to the user's computer. */
+  const exportExcel = useCallback(
+    async (reviews: Reviews = {}) => {
+      const { blob, fileName } = await buildExcel(reviews);
+      downloadBlob(blob, fileName);
+      track('excel_downloaded');
+    },
+    [buildExcel],
+  );
 
   const reset = useCallback(() => {
     if (debounce.current) clearTimeout(debounce.current);
@@ -200,7 +221,7 @@ export function useAnalysisEngine(options: UseAnalysisEngineOptions = {}) {
     setFile(null);
   }, []);
 
-  return { status, progress, result, error, file, config, analyzeFile, updateConfig, exportExcel, reset };
+  return { status, progress, result, error, file, config, analyzeFile, updateConfig, exportExcel, buildExcel, reset };
 }
 
 export type AnalysisEngine = ReturnType<typeof useAnalysisEngine>;

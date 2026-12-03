@@ -50,7 +50,12 @@ export type AnalyticsEvent =
   | 'row_reviewed'
   | 'sensitivity_changed'
   | 'pattern_opened'
-  | 'contact_clicked';
+  | 'contact_clicked'
+  | 'signed_up'
+  | 'logged_in'
+  | 'report_saved'
+  | 'report_downloaded'
+  | 'report_deleted';
 
 /** Coarse size buckets so no exact figures from a user's file are ever sent. */
 export function bucket(n: number): string {

@@ -6,6 +6,8 @@ import { Dashboard } from '@/components/dashboard/Dashboard';
 import { AnalysisProgress } from '@/components/upload/AnalysisProgress';
 import { FileDropzone } from '@/components/upload/FileDropzone';
 import { SampleFiles } from '@/components/upload/SampleFiles';
+import { AccountButton } from '@/components/auth/AccountButton';
+import { SaveReportBar } from '@/components/reports/SaveReportBar';
 import { SITE, contactHref } from '@/lib/site';
 import { track } from '@/lib/analytics';
 import { useAnalysisEngine } from '@/hooks/useAnalysisEngine';
@@ -26,17 +28,21 @@ export default function HomePage() {
         <header className="flex items-center gap-3 rounded-full border border-white/[0.07] bg-white/[0.04] py-2.5 pl-3 pr-3 backdrop-blur-xl">
           <BrandMark size={42} variant="full" />
           <span className="text-lg font-semibold tracking-tight [font-stretch:110%]">{SITE.name}</span>
+          {/* Right side of the header: contact link (if set) + Log in / My reports */}
+          <div className="ml-auto flex items-center gap-2">
           {contact && (
             <a
               href={contact}
               target={contact.startsWith('http') ? '_blank' : undefined}
               rel="noopener noreferrer"
               onClick={() => track('contact_clicked', { place: 'header' })}
-              className="ml-auto rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm text-paper transition-colors hover:border-pulse/60 hover:bg-pulse/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pulse"
+              className="hidden rounded-full sm:inline-block border border-white/10 bg-white/[0.04] px-4 py-2 text-sm text-paper transition-colors hover:border-pulse/60 hover:bg-pulse/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pulse"
             >
               Get in touch
             </a>
           )}
+            <AccountButton />
+          </div>
         </header>
 
         {engine.error && (
@@ -72,6 +78,10 @@ export default function HomePage() {
 
         {engine.result && (
           <div className="mt-12">
+            {/* Optional: save the cleaned Excel file to the user's private Report History. */}
+            <div className="mb-6">
+              <SaveReportBar result={engine.result} buildExcel={() => engine.buildExcel()} originalFileName={engine.file?.name} />
+            </div>
             <Dashboard
               result={engine.result}
               config={engine.config}
@@ -83,7 +93,7 @@ export default function HomePage() {
           </div>
         )}
         <footer className="mt-24 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.07] pt-6 text-sm text-haze">
-          <p className="max-w-xl">Your files are analysed in your browser and never uploaded. We count anonymous usage, like how many scans are run, but never see your data.</p>
+          <p className="max-w-xl">Your files are analysed in your browser. Nothing is uploaded unless you choose to save a report to your account. We count anonymous usage, like how many scans are run, but never see your data.</p>
           <p className="flex gap-4">
             <Link href="/about" className="text-paper underline-offset-4 hover:underline">
               About us

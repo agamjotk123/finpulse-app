@@ -9,7 +9,7 @@ export const SITE = {
   linkedinUrl: '', // e.g. 'https://www.linkedin.com/in/your-profile'
   tagline: 'Find the numbers that don’t belong.',
   description:
-    'Benfora scans financial spreadsheets for errors, duplicates and fraud patterns in seconds, and explains every flag in plain English. Files never leave your browser.',
+    'Benfora scans financial spreadsheets for errors, duplicates and fraud patterns in seconds, and explains every flag in plain English. Files are analysed in your browser.',
 };
 
 export function contactHref(): string | null {

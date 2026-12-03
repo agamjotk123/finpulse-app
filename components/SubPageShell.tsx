@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { BrandMark } from '@/components/brand/BrandMark';
 import { SiteNav } from '@/components/SiteNav';
+import { AccountButton } from '@/components/auth/AccountButton';
 import { SITE } from '@/lib/site';
 
 /**
@@ -33,6 +34,7 @@ export function SubPageShell({ children, title, heading, subtitle, description, 
             <span className="text-lg font-semibold tracking-tight">{SITE.name}</span>
           </Link>
           <SiteNav />
+          <AccountButton />
         </header>
 
         {(eyebrow || head || sub) && (
@@ -48,7 +50,7 @@ export function SubPageShell({ children, title, heading, subtitle, description, 
         </main>
 
         <footer className="mt-24 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.07] pt-6 text-sm text-haze">
-          <p>Your files are analysed in your browser and never uploaded.</p>
+          <p>Your files are analysed in your browser. Nothing is uploaded unless you save a report to your account.</p>
           <p>Built by {SITE.ownerName}.</p>
         </footer>
       </div>
