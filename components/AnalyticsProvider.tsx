@@ -1,5 +1,6 @@
 'use client';
 
+/** Starts anonymous analytics once the page loads (loaded from app/layout.tsx). */
 import { useEffect } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import { initAnalytics } from '@/lib/analytics';

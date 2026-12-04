@@ -1,5 +1,9 @@
 'use client';
 
+/**
+ * KpiBar: the headline numbers (rows scanned, rows flagged, critical rows, money at risk).
+ * NOTE: part of the detailed dashboard; not used by the current simple Dashboard.tsx.
+ */
 import { fmtInt, fmtNum } from '@/lib/ui/format';
 
 interface Props {

@@ -1,3 +1,4 @@
+/** Small calculations for the report, e.g. which column holds the money and how much is in risky rows. */
 import { coerceNumber } from '@/lib/engine/coerce';
 import type { AnalysisResult, RowRisk } from '@/lib/engine/types';
 

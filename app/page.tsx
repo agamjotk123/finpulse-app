@@ -1,5 +1,13 @@
 'use client';
 
+/**
+ * Home page (benfora.vercel.app).
+ * Three states, one at a time:
+ *   1. Upload screen  – headline, drop box and sample buttons (before any file is chosen)
+ *   2. Progress card  – while the first scan is running
+ *   3. Results        – the Save to Report History bar + the Dashboard
+ * All analysis happens in the browser via the useAnalysisEngine hook (a Web Worker does the heavy maths).
+ */
 import Link from 'next/link';
 import { BrandMark } from '@/components/brand/BrandMark';
 import { Dashboard } from '@/components/dashboard/Dashboard';
@@ -13,18 +21,21 @@ import { track } from '@/lib/analytics';
 import { useAnalysisEngine } from '@/hooks/useAnalysisEngine';
 import { DETECTOR_COUNT } from '@/lib/engine/types';
 
-const MAX_MB = 50;
+const MAX_MB = 50; // largest spreadsheet we accept, in megabytes
 
 export default function HomePage() {
+  // The analysis engine: holds the file, progress, result and the actions (analyse, export, reset).
   const engine = useAnalysisEngine({ maxFileBytes: MAX_MB * 1024 * 1024 });
+  // Work out which of the three screens to show.
   const working = engine.status === 'working';
   const firstScan = working && !engine.result;
   const showUpload = !engine.result && !working;
-  const contact = contactHref();
+  const contact = contactHref(); // email/LinkedIn link from lib/site.ts (empty = hide the button)
 
   return (
     <div className="min-h-screen text-paper">
       <div className="mx-auto max-w-7xl px-5 pb-24 pt-8 md:px-8">
+        {/* Top bar: logo + name on the left, contact and account buttons on the right */}
         <header className="flex items-center gap-3 rounded-full border border-white/[0.07] bg-white/[0.04] py-2.5 pl-3 pr-3 backdrop-blur-xl">
           <BrandMark size={42} variant="full" />
           <span className="text-lg font-semibold tracking-tight [font-stretch:110%]">{SITE.name}</span>
@@ -45,12 +56,14 @@ export default function HomePage() {
           </div>
         </header>
 
+        {/* Red message box if the file couldn't be read */}
         {engine.error && (
           <div role="alert" className="mt-8 rounded-xl border border-bolt/50 bg-bolt/10 px-5 py-4 text-sm text-paper">
             {engine.error}
           </div>
         )}
 
+        {/* 1. Upload screen */}
         {showUpload && (
           <div className="mx-auto mt-24 max-w-3xl text-center">
             <p className="inline-flex items-center gap-2 rounded-full border border-pulse/30 bg-pulse/10 px-3 py-1 text-xs font-medium uppercase tracking-widest text-[#8FA3FF]">
@@ -70,12 +83,14 @@ export default function HomePage() {
           </div>
         )}
 
+        {/* 2. Progress card (only for the first scan; later re-runs show "Updating…" on the dashboard) */}
         {firstScan && (
           <div className="mx-auto mt-24 max-w-3xl">
             <AnalysisProgress progress={engine.progress} fileName={engine.file?.name} />
           </div>
         )}
 
+        {/* 3. Results */}
         {engine.result && (
           <div className="mt-12">
             {/* Optional: save the cleaned Excel file to the user's private Report History. */}
@@ -92,6 +107,7 @@ export default function HomePage() {
             />
           </div>
         )}
+        {/* Footer: privacy note, links, credit */}
         <footer className="mt-24 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.07] pt-6 text-sm text-haze">
           <p className="max-w-xl">Your files are analysed in your browser. Nothing is uploaded unless you choose to save a report to your account. We count anonymous usage, like how many scans are run, but never see your data.</p>
           <p className="flex gap-4">

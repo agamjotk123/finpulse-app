@@ -1,3 +1,4 @@
+/** Colours and labels for the four risk levels: Critical, High, Medium, Low. */
 import type { Severity } from '@/lib/engine/types';
 
 /** Red is reserved for risk. Blue (the pulse) means "worth a look", grey means "minor". */

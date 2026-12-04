@@ -1,3 +1,7 @@
+/**
+ * Threshold check: flags amounts that bunch up just below round limits (e.g. many claims of 4,990 under a 5,000
+ * approval limit), a common sign of splitting payments to avoid sign-off.
+ */
 import { finite, fmt, strength } from '../stats';
 import { analyzableColumns, makeFinding, type Detector } from './shared';
 import type { Finding, ParsedSheet, Pattern } from '../types';

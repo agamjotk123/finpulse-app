@@ -1,3 +1,7 @@
+/**
+ * Reads the spreadsheet (any sheet, any layout) into clean rows and columns, and works out what each
+ * column is: an amount to analyse, a date, an ID/code (not analysed), or text.
+ */
 import * as XLSX from 'xlsx';
 import type {
   CellValue,

@@ -1,5 +1,9 @@
 'use client';
 
+/**
+ * SiteNav: the Home / About us / Feedback links in the top bar of the secondary pages.
+ * Add a page here by adding an entry to LINKS.
+ */
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 

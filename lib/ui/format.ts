@@ -1,3 +1,4 @@
+/** Number/cell formatting helpers so figures look the same everywhere (e.g. 1,234.5 or 1.2M). */
 import type { CellValue } from '@/lib/engine/types';
 
 const plain = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });

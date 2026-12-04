@@ -1,3 +1,6 @@
+/**
+ * RiskBadge: a 0–100 risk score with a small coloured bar (used inside ReviewTable and RowDrawer).
+ */
 import type { Severity } from '@/lib/engine/types';
 import { SEVERITY_COLOR, SEVERITY_LABEL } from '@/lib/ui/severity';
 

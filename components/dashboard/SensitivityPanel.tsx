@@ -1,5 +1,10 @@
 'use client';
 
+/**
+ * SensitivityPanel: Strict / Balanced / Thorough presets plus advanced sliders that control
+ * how easily rows get flagged. Changes re-run the analysis instantly.
+ * NOTE: part of the detailed dashboard; not used by the current simple Dashboard.tsx.
+ */
 import type { ConfigPatch } from '@/lib/engine/config';
 import { DETECTOR_META, type AnalysisConfig, type AnalysisModule, type DetectorId } from '@/lib/engine/types';
 

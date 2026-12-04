@@ -1,3 +1,7 @@
+/**
+ * Builds the downloadable Excel report: a summary sheet, the flagged rows with reasons, and the original data
+ * with risky rows highlighted. Runs inside the background worker.
+ */
 import * as XLSX from 'xlsx';
 import { DETECTOR_COUNT, DETECTOR_META } from './types';
 import type { AnalysisResult, CellValue, ParsedSheet, ParsedWorkbook, RowRisk } from './types';

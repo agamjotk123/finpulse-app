@@ -1,3 +1,4 @@
+/** Duplicate check: flags rows that repeat another row exactly or almost exactly (possible double payments). */
 import { makeFinding, type Detector } from './shared';
 import type { Finding } from '../types';
 

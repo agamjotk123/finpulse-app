@@ -1,39 +1,55 @@
 'use client';
 
+/**
+ * Results screen shown after a spreadsheet is scanned.
+ *
+ * It is "generic": instead of hard-coding which numbers to show, it looks at the analysis
+ * result object and displays
+ *   1. summary cards for simple values (numbers/text) and for lists (shown as a count), and
+ *   2. a table for the first list of rows it finds (first 50 rows, up to 6 columns).
+ * Buttons: "Export to Excel" (download the cleaned workbook) and "Scan another file".
+ */
 import type { useAnalysisEngine } from '@/hooks/useAnalysisEngine';
 
 type Engine = ReturnType<typeof useAnalysisEngine>;
 
+// What the home page passes in. Types are borrowed from the analysis engine hook so they always match.
 type Props = {
-  result: NonNullable<Engine['result']>;
-  config: Engine['config'];
-  updating: boolean;
+  result: NonNullable<Engine['result']>; // the finished analysis
+  config: Engine['config']; // current sensitivity settings (not used on this simple screen)
+  updating: boolean; // true while the engine re-runs after a settings change
   onConfigChange: Engine['updateConfig'];
-  onReset: Engine['reset'];
-  onExportExcel: Engine['exportExcel'];
+  onReset: Engine['reset']; // clears the result and goes back to the upload screen
+  onExportExcel: Engine['exportExcel']; // builds + downloads the Excel report
 };
 
 type Row = Record<string, unknown>;
 
+/** True for values that can be printed in a table cell as-is. */
 function isPrimitive(v: unknown): v is string | number | boolean {
   return typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean';
 }
 
+/** Turns code names into readable labels, e.g. "flaggedRows" → "Flagged Rows", "row_count" → "Row count". */
 function pretty(key: string) {
   return key.replace(/([A-Z])/g, ' $1').replace(/[_-]+/g, ' ').trim().replace(/^./, (c) => c.toUpperCase());
 }
 
 export function Dashboard({ result, updating, onReset, onExportExcel }: Props) {
+  // Look at every top-level field of the result.
   const data = result as unknown as Record<string, unknown>;
   const entries = Object.entries(data);
 
+  // Simple values become summary cards; lists become "count" cards.
   const stats = entries.filter(([, v]) => typeof v === 'number' || typeof v === 'string');
   const lists = entries.filter(([, v]) => Array.isArray(v)) as [string, unknown[]][];
 
+  // The first list made of objects (e.g. flagged rows) is shown as a table.
   const tableList = lists.find(
     ([, arr]) => arr.length > 0 && arr[0] !== null && typeof arr[0] === 'object' && !Array.isArray(arr[0]),
   );
-  const rows = tableList ? (tableList[1] as Row[]).slice(0, 50) : [];
+  const rows = tableList ? (tableList[1] as Row[]).slice(0, 50) : []; // only the first 50 rows on screen
+  // Columns = the first 6 fields of a row that can be printed directly.
   const columns = rows.length
     ? Object.keys(rows[0])
         .filter((k) => isPrimitive(rows[0][k]))
@@ -42,6 +58,7 @@ export function Dashboard({ result, updating, onReset, onExportExcel }: Props) {
 
   return (
     <section aria-busy={updating}>
+      {/* Title row with the two action buttons */}
       <div className="flex flex-wrap items-center gap-3">
         <h2 className="text-3xl font-semibold tracking-tight [font-stretch:110%]">Results</h2>
         {updating && <span className="text-sm text-haze">Updating…</span>}
@@ -63,6 +80,7 @@ export function Dashboard({ result, updating, onReset, onExportExcel }: Props) {
         </div>
       </div>
 
+      {/* Summary cards: up to 8 single values, then up to 4 list counts */}
       {(stats.length > 0 || lists.length > 0) && (
         <dl className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {stats.slice(0, 8).map(([k, v]) => (
@@ -80,6 +98,7 @@ export function Dashboard({ result, updating, onReset, onExportExcel }: Props) {
         </dl>
       )}
 
+      {/* Table of rows (first 50). The Excel export contains all of them. */}
       {tableList && columns.length > 0 && (
         <div className="mt-10">
           <h3 className="text-lg font-semibold tracking-tight">{pretty(tableList[0])}</h3>

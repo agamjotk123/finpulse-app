@@ -1,5 +1,9 @@
 'use client';
 
+/**
+ * PulseStrip: the heartbeat-style line where each spike is a flagged row (taller/redder = riskier).
+ * Used in the printable audit report.
+ */
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { RowRisk } from '@/lib/engine/types';
 import { fmtInt } from '@/lib/ui/format';

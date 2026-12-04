@@ -1,5 +1,9 @@
 'use client';
 
+/**
+ * RowDrawer: side panel that opens for one flagged row and explains why it was flagged.
+ * NOTE: part of the detailed dashboard; not used by the current simple Dashboard.tsx.
+ */
 import { useEffect, useRef } from 'react';
 import { DETECTOR_COUNT, DETECTOR_META, type RowRisk } from '@/lib/engine/types';
 import { fmtCell, fmtNum } from '@/lib/ui/format';

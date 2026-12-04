@@ -1,3 +1,7 @@
+/**
+ * Default analysis settings: which detection models are on, and how sensitive each one is.
+ * Lower thresholds = more rows flagged. mergeConfig() applies a user's changes on top of these.
+ */
 import type { AnalysisConfig } from './types';
 
 export const DEFAULT_CONFIG: AnalysisConfig = {

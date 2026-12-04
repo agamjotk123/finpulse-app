@@ -1,3 +1,8 @@
+/**
+ * The "messages" the page and the background worker send each other:
+ * page → worker: analyse this file / re-run with new settings / build the Excel export;
+ * worker → page: progress updates / the result / the finished Excel file / an error.
+ */
 import type { ConfigPatch } from './config';
 import type { AnalysisConfig, AnalysisResult } from './types';
 import type { Reviews } from '@/lib/ui/review';

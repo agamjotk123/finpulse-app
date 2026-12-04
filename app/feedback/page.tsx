@@ -1,22 +1,31 @@
 'use client';
 
+/**
+ * Feedback page (/feedback): a small form that opens the visitor's own email app
+ * with their message filled in. There is no server or database involved.
+ * The form only appears if SITE.contactEmail is set in lib/site.ts.
+ */
 import { useState } from 'react';
 import { SubPageShell } from '@/components/SubPageShell';
 import { SITE } from '@/lib/site';
 
+// Options in the "What's it about?" dropdown.
 const TOPICS = ['General feedback', 'Something looks wrong', 'Feature idea', 'Just saying hi'];
 
+// Shared styling for the dropdown, text box and name field.
 const field =
   'mt-2 w-full rounded-3xl border border-white/10 bg-white/[0.04] px-5 py-3.5 text-paper placeholder:text-haze focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pulse';
 
 export default function FeedbackPage() {
+  // What the visitor has typed/selected so far.
   const [topic, setTopic] = useState(TOPICS[0]);
   const [message, setMessage] = useState('');
   const [name, setName] = useState('');
-  const [sent, setSent] = useState(false);
+  const [sent, setSent] = useState(false); // true after Send is pressed (shows a thank-you note)
 
   const email = SITE.contactEmail;
 
+  /** Build the email (subject + body) and open it in the visitor's email app. */
   function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!message.trim()) return;

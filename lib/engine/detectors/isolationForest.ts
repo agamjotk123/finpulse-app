@@ -1,3 +1,7 @@
+/**
+ * Isolation Forest: a machine-learning model that looks at many columns at once and flags rows whose
+ * combination of values is unusual, even when each value on its own looks normal.
+ */
 import { applyTransform, chooseTransform, clamp, finite, fmt, materiality, mulberry32, robustScale } from '../stats';
 import { analyzableColumns, makeFinding, type Detector } from './shared';
 import type { Finding } from '../types';

@@ -1,5 +1,10 @@
 'use client';
 
+/**
+ * ReviewTable: searchable, filterable, paged table of flagged rows where a reviewer can mark each
+ * one as confirmed / explained / false alarm.
+ * NOTE: part of the detailed dashboard; not used by the current simple Dashboard.tsx.
+ */
 import { useMemo, useState } from 'react';
 import { DETECTOR_COUNT, DETECTOR_META, type RowRisk, type Severity } from '@/lib/engine/types';
 import { fmtCell, fmtInt } from '@/lib/ui/format';

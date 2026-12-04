@@ -1,3 +1,4 @@
+/** Writes the plain-English summary paragraph at the top of the audit report. */
 import { DETECTOR_COUNT } from '@/lib/engine/types';
 import type { AnalysisResult } from '@/lib/engine/types';
 import { fmtInt } from './format';

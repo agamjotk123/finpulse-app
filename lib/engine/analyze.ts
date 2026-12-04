@@ -1,3 +1,7 @@
+/**
+ * The main analysis: runs every detection model on every sheet, combines their findings into one
+ * risk score per row (via ensemble.ts), and builds the summary, charts and patterns shown to the user.
+ */
 import { benfordAnalysis } from './detectors/benford';
 import { correlationMatrix, detectCorrelation } from './detectors/correlation';
 import { detectDuplicates } from './detectors/duplicate';

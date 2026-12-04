@@ -1,5 +1,6 @@
 'use client';
 
+/** ReportPreview: full-screen preview of the printable audit report with a "Save as PDF" button. Not used by the current simple Dashboard. */
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { AnalysisResult } from '@/lib/engine/types';

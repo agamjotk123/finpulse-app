@@ -1,3 +1,7 @@
+/**
+ * Benford's Law check. In natural financial data, about 30% of amounts start with 1 and only ~5% with 9.
+ * Made-up, estimated or capped numbers often break this pattern, so a poor fit is a warning sign for the whole column.
+ */
 import { quantileSorted } from '../stats';
 import { analyzableColumns } from './shared';
 import type { AnalysisConfig, BenfordConformity, BenfordResult, ParsedSheet } from '../types';

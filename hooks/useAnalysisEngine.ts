@@ -1,5 +1,10 @@
 'use client';
 
+/**
+ * useAnalysisEngine: the bridge between the page and the background worker that does the analysis.
+ * The page calls analyzeFile / updateConfig / exportExcel / buildExcel / reset, and reads status, progress,
+ * result and error. The heavy maths runs in workers/analysis.worker.ts so the page never freezes.
+ */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { DEFAULT_CONFIG, mergeConfig, type ConfigPatch } from '@/lib/engine/config';
 import type { EngineStage, WorkerRequest, WorkerResponse } from '@/lib/engine/protocol';

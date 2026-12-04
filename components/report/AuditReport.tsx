@@ -1,3 +1,7 @@
+/**
+ * AuditReport: the printable A4 audit report (summary, charts, flagged rows, reviewer decisions).
+ * Shown inside ReportPreview and saved as a PDF using the browser's print function.
+ */
 import { BrandMark } from '@/components/brand/BrandMark';
 import { PulseStrip } from '@/components/dashboard/PulseStrip';
 import { DETECTOR_COUNT, DETECTOR_META, type AnalysisResult, type DetectorId, type RowRisk } from '@/lib/engine/types';

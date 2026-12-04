@@ -1,3 +1,7 @@
+/**
+ * Correlation check: finds columns that normally move together (e.g. Quantity and Total)
+ * and flags rows that break that relationship (e.g. a huge Total for a tiny Quantity).
+ */
 import { finite, fmt, robustScale, strength } from '../stats';
 import { analyzableColumns, makeFinding, type Detector } from './shared';
 import type { CorrelationMatrix, Finding, ParsedSheet } from '../types';

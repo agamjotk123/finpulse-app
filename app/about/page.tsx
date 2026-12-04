@@ -1,15 +1,20 @@
+/**
+ * About us page (/about): who built Benfora and why.
+ * To change the wording, edit the text between the <p> tags below.
+ */
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SubPageShell } from '@/components/SubPageShell';
 import { SITE, contactHref } from '@/lib/site';
 
+// Browser-tab title and search description for this page.
 export const metadata: Metadata = {
   title: `About us | ${SITE.name}`,
   description: `Meet the person behind ${SITE.name}.`,
 };
 
 export default function AboutPage() {
-  const contact = contactHref();
+  const contact = contactHref(); // empty if no email/LinkedIn is set in lib/site.ts
 
   return (
     <SubPageShell>
@@ -34,11 +39,12 @@ export default function AboutPage() {
           </p>
         </div>
 
+        {/* Three value cards: [title, description] */}
         <div className="mt-12 grid gap-4 sm:grid-cols-3">
           {[
             ['Curious', 'Always asking why a number looks the way it does.'],
             ['Plain English', 'Every flag comes with a reason you can actually read.'],
-            ['Private', 'Your data stays on your device.'],
+            ['Private', 'Your files are analysed on your device.'],
           ].map(([title, body]) => (
             <div key={title} className="fp-card p-5">
               <h2 className="text-base font-semibold tracking-tight">{title}</h2>
@@ -47,6 +53,7 @@ export default function AboutPage() {
           ))}
         </div>
 
+        {/* Buttons: Feedback page, and Get in touch (only shown if contact details exist) */}
         <div className="mt-12 flex flex-wrap gap-3">
           <Link
             href="/feedback"

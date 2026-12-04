@@ -1,3 +1,4 @@
+/** Seasonal check: flags amounts that are unusual for their time period (e.g. a December spike that never happens). */
 import { chooseTransform, finite, fmt, materiality, median, robustScale, rollingMedian, strength } from '../stats';
 import { analyzableColumns, makeFinding, type Detector } from './shared';
 import type { Finding } from '../types';

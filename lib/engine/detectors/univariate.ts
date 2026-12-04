@@ -1,3 +1,7 @@
+/**
+ * Single-column checks: Z-score, Modified Z-score and IQR. Each one asks "is this value far from what's normal
+ * for this column?" in a slightly different way, so one giant outlier can't hide the others.
+ */
 import {
   applyTransform,
   chooseTransform,

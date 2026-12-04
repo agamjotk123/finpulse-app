@@ -1,3 +1,7 @@
+/**
+ * Combines every detection model's findings into ONE risk score (0–100) per row, plus a severity level
+ * (Critical / High / Medium / Low). Rows flagged by several independent models score higher.
+ */
 import { DETECTOR_META } from './types';
 import type { AnalysisConfig, DetectorId, Finding, ParsedSheet, RowRisk, Severity } from './types';
 

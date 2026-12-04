@@ -1,3 +1,4 @@
+/** Shared helpers for all detection models: the common output shape and how a single finding is created. */
 import type { AnalysisConfig, ColumnProfile, CorrelationMatrix, DetectorId, Finding, ParsedSheet, Pattern } from '../types';
 
 export interface DetectorOutput {

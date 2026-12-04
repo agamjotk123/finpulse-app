@@ -1,5 +1,10 @@
 'use client';
 
+/**
+ * Forensics: the Benford's Law charts (does the first digit of each amount look natural?)
+ * and a list of which detection models ran or were skipped.
+ * NOTE: part of the detailed dashboard; not used by the current simple Dashboard.tsx.
+ */
 import { DETECTOR_META, type AnalysisResult, type BenfordConformity, type BenfordResult, type DetectorId } from '@/lib/engine/types';
 import { fmtInt } from '@/lib/ui/format';
 

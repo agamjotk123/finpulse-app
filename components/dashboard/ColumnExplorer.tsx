@@ -1,5 +1,9 @@
 'use client';
 
+/**
+ * ColumnExplorer: interactive line chart of one numeric column over time, with flagged rows marked.
+ * NOTE: part of the detailed dashboard. The current simple Dashboard.tsx does not use it, but it is kept for later.
+ */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { AnalysisResult, SeriesPoint } from '@/lib/engine/types';
 import { fmtDate, fmtInt, fmtNum } from '@/lib/ui/format';
